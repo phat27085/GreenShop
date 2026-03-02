@@ -1,0 +1,77 @@
+﻿@model GreenShop.Models.SanPham
+
+@{
+    ViewBag.Title = "Cập nhật sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>CẬP NHẬT SẢN PHẨM</h2>
+
+@using (Html.BeginForm("Sua", "Admin", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.MaSP) <!-- Giữ lại Mã SP để biết đang sửa cây nào -->
+        @Html.HiddenFor(model => model.AnhBia) <!-- Giữ lại tên ảnh cũ nếu không đổi ảnh -->
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Tên cây:</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TenSP, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Giá bán:</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.GiaBan, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Mô tả:</label>
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", @rows = "5" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Ảnh bìa:</label>
+            <div class="col-md-10">
+                <!-- Hiển thị ảnh cũ -->
+                <p>Ảnh hiện tại:</p>
+                <img src="@Url.Content("~/hinh/" + Model.AnhBia)" width="120" style="margin-bottom:10px;" />
+                <br />
+                <!-- Chọn ảnh mới -->
+                <input type="file" name="fileUpload" /> (Chọn ảnh mới nếu muốn thay đổi)
+                <span style="color:red">@ViewBag.ThongBao</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Số lượng tồn:</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SoLuongTon, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Loại cây:</label>
+            <div class="col-md-10">
+                @Html.DropDownList("MaLoai", null, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <!-- Các trường thông tin khác giữ nguyên editor mặc định cũng được -->
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu thay đổi" class="btn btn-warning" />
+                <a href="@Url.Action("Index", "Admin")" class="btn btn-default">Quay lại</a>
+            </div>
+        </div>
+    </div>
+}

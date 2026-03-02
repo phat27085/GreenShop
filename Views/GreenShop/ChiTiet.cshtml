@@ -1,0 +1,60 @@
+﻿@model GreenShop.Models.SanPham
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm: " + Model.TenSP;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top: 30px;">
+    <div class="row">
+        <!-- CỘT 1: HÌNH ẢNH SẢN PHẨM -->
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <!-- Hiển thị ảnh to -->
+                <img src="@Url.Content("~/hinh/" + Model.AnhBia)" class="img-fluid" style="width:100%; height:400px; object-fit:cover;" alt="@Model.TenSP" />
+            </div>
+        </div>
+
+        <!-- CỘT 2: THÔNG TIN CHI TIẾT & NÚT MUA -->
+        <div class="col-md-7">
+            <h2 class="text-success" style="font-weight:bold">@Model.TenSP</h2>
+
+            <h3 class="text-danger" style="margin: 20px 0;">
+                Giá bán: @String.Format("{0:0,0}", Model.GiaBan) VNĐ
+            </h3>
+
+            <p><strong>Ngày cập nhật:</strong> @String.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)</p>
+            <p><strong>Tình trạng:</strong> @(Model.SoLuongTon > 0 ? "Còn hàng" : "Hết hàng")</p>
+
+            <!-- Khung thông tin chăm sóc cây (Đúng yêu cầu đề tài) -->
+            <div class="alert alert-info">
+                <h5><i class="glyphicon glyphicon-leaf"></i> Hướng dẫn chăm sóc:</h5>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li><strong> Nước:</strong> @Model.NhuCauNuoc</li>
+                    <li><strong> Ánh sáng:</strong> @Model.NhuCauAnhSang</li>
+                    <li><strong> Độ khó:</strong> @Model.DoKhoChamSoc</li>
+                </ul>
+            </div>
+
+            <p><strong>Mô tả sản phẩm:</strong></p>
+            <div style="text-align:justify;">
+                @Html.Raw(Model.MoTa)
+            </div>
+
+            <hr />
+
+            <!-- CÁC NÚT BẤM -->
+            <div class="form-group">
+                <!-- Nút Thêm vào giỏ -->
+                <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = Model.MaSP, strURL = Request.Url.ToString() })" class="btn btn-primary btn-lg">
+                    <i class="glyphicon glyphicon-shopping-cart"></i> Đặt mua ngay
+                </a>
+
+                <!-- Nút Quay về -->
+                <a href="@Url.Action("Index", "GreenShop")" class="btn btn-default btn-lg">
+                    Quay về trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

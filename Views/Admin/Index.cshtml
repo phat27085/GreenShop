@@ -1,0 +1,94 @@
+﻿@model IEnumerable<GreenShop.Models.SanPham>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<p>
+<p>
+    @Html.ActionLink("Thêm mới sản phẩm", "ThemMoiSanPham", null, new { @class = "btn btn-primary" })
+</p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.TenSP)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GiaBan)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MoTa)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AnhBia)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NgayCapNhat)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SoLuongTon)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DoKhoChamSoc)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NhuCauNuoc)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NhuCauAnhSang)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MaLoai)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenSP)
+            </td>
+            <td>
+                @String.Format("{0:0,0}", item.GiaBan) VNĐ
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MoTa)
+            </td>
+            <td>
+                <img src="@Url.Content("~/hinh/" + item.AnhBia)" width="100" height="100" style="object-fit:cover" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayCapNhat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoLuongTon)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DoKhoChamSoc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NhuCauNuoc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NhuCauAnhSang)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaLoai)
+            </td>
+           <td>
+    <!-- Nút Sửa -->
+    <a href="@Url.Action("Sua", "Admin", new { id = item.MaSP })" class="btn btn-warning btn-sm">Sửa</a>
+    
+    <!-- Nút Chi tiết -->
+    <a href="@Url.Action("ChiTiet", "GreenShop", new { id = item.MaSP })" class="btn btn-info btn-sm">Xem</a>
+
+    <!-- Nút Xóa -->
+    <a href="@Url.Action("Xoa", "Admin", new { id = item.MaSP })" class="btn btn-danger btn-sm">Xóa</a>
+</td>
+        </tr>
+    }
+
+</table>

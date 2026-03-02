@@ -1,0 +1,78 @@
+﻿@{ ViewBag.Title = "Đăng ký thành viên"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<h2 class="text-center">ĐĂNG KÝ THÀNH VIÊN</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-horizontal col-md-8 mx-auto">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Họ tên khách hàng:</label>
+            <div class="col-md-10">
+                <input type="text" name="HoTenKH" class="form-control" required />
+                <span class="text-danger">@ViewData["Loi1"]</span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Tên đăng nhập:</label>
+            <div class="col-md-10">
+                <input type="text" name="TenDN" class="form-control" required />
+                <span class="text-danger">@ViewData["Loi2"]</span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Mật khẩu:</label>
+            <div class="col-md-10">
+                <input type="password" name="MatKhau" class="form-control" required />
+                <span class="text-danger">@ViewData["Loi3"]</span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Nhập lại mật khẩu:</label>
+            <div class="col-md-10">
+                <input type="password" name="MatKhauNhapLai" class="form-control" required />
+                <span class="text-danger">@ViewData["Loi4"]</span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Email:</label>
+            <div class="col-md-10">
+                <input type="email" name="Email" class="form-control" />
+                <span class="text-danger">@ViewData["Loi5"]</span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Địa chỉ:</label>
+            <div class="col-md-10">
+                <input type="text" name="DiaChi" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Điện thoại:</label>
+            <div class="col-md-10">
+                <input type="text" name="DienThoai" class="form-control" />
+                <span class="text-danger">@ViewData["Loi6"]</span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="control-label col-md-4">Ngày sinh:</label>
+            <div class="col-md-10">
+                <input type="date" name="NgaySinh" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group text-center">
+            <input type="submit" value="Đăng ký" class="btn btn-success" />
+        </div>
+    </div>
+}

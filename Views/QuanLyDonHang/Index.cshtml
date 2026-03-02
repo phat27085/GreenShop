@@ -1,0 +1,51 @@
+﻿@model IEnumerable<GreenShop.Models.DonHang>
+@{ ViewBag.Title = "Quản lý đơn hàng"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<h2 class="text-center text-primary">DANH SÁCH ĐƠN ĐẶT HÀNG</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã ĐH</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Thanh toán</th>
+            <th>Giao hàng</th>
+            <th>Tác vụ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaDonHang</td>
+                <!-- Hiển thị tên khách hàng thay vì MaKH -->
+                <td>@item.KhachHang.HoTen</td>
+                <td>@String.Format("{0:dd/MM/yyyy}", item.NgayDat)</td>
+
+                <td>
+                    @if (item.DaThanhToan == true)
+                    {<span class="text-success">Đã TT</span> }
+                    else
+                    { <span class="text-danger">Chưa TT</span>}
+                </td>
+
+                <td>
+                    @if (item.TinhTrangGiaoHang == 1)
+                    {<span class="text-success">Đã giao</span> }
+                    else
+                    { <span class="text-warning">Chưa giao</span>}
+                </td>
+
+                <td>
+                    <a href="@Url.Action("ChiTietDonHang", "QuanLyDonHang", new { id = item.MaDonHang })" class="btn btn-info btn-sm">Xem chi tiết</a>
+
+                    @if (item.TinhTrangGiaoHang == 0)
+                    {
+                        <a href="@Url.Action("DuyetDonHang", "QuanLyDonHang", new { id = item.MaDonHang })" class="btn btn-success btn-sm" onclick="return confirm('Xác nhận đơn hàng này đã giao?')">Duyệt đơn</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

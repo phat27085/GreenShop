@@ -1,0 +1,32 @@
+﻿@model IEnumerable<GreenShop.Models.ChiTietDonHang>
+@{ ViewBag.Title = "Chi tiết đơn hàng"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<!-- Lấy thông tin từ ViewBag -->
+@{ var dh = ViewBag.DonHang as GreenShop.Models.DonHang; }
+
+<h3>Chi tiết đơn hàng số: <b class="text-danger">@dh.MaDonHang</b></h3>
+<p>Khách hàng: <b>@dh.KhachHang.HoTen</b> - Điện thoại: @dh.KhachHang.DienThoai</p>
+<p>Ngày đặt: @String.Format("{0:dd/MM/yyyy}", dh.NgayDat)</p>
+
+<table class="table table-bordered">
+    <tr class="table-primary">
+        <th>Tên cây</th>
+        <th>Ảnh</th>
+        <th>Số lượng</th>
+        <th>Đơn giá</th>
+        <th>Thành tiền</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.SanPham.TenSP</td>
+            <td><img src="~/hinh/@item.SanPham.AnhBia" width="50" /></td>
+            <td>@item.SoLuong</td>
+            <td>@String.Format("{0:0,0}", item.DonGia)</td>
+            <td>@String.Format("{0:0,0}", item.SoLuong * item.DonGia)</td>
+        </tr>
+    }
+</table>
+
+<a href="@Url.Action("Index", "QuanLyDonHang")" class="btn btn-secondary"><< Quay lại danh sách</a>
