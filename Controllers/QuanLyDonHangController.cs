@@ -11,39 +11,60 @@ namespace GreenShop.Controllers
     {
         GreenShopDataContext data = new GreenShopDataContext("Data Source=Paht;Initial Catalog=GreenShop;Integrated Security=True;TrustServerCertificate=True");
 
-        // 1. Xem danh sách đơn hàng (Chưa thanh toán/Chưa giao)
-        public ActionResult Index()
+        private bool IsAdmin() => Session["TaikhoanAdmin"] != null;
+
+        // 1. Danh sách đơn hàng + Tìm kiếm + Lọc trạng thái
+        public ActionResult Index(string tuKhoa, int? trangThai)
         {
-            // Sắp xếp đơn hàng mới nhất lên đầu
-            var lstDonHang = data.DonHangs.OrderByDescending(n => n.NgayDat).ToList();
-            return View(lstDonHang);
+            if (!IsAdmin()) return RedirectToAction("Login", "Admin");
+
+            var lstDonHang = data.DonHangs.AsQueryable();
+
+            // Tìm theo tên khách hàng hoặc mã đơn
+            if (!string.IsNullOrEmpty(tuKhoa))
+            {
+                int maDH;
+                if (int.TryParse(tuKhoa, out maDH))
+                    lstDonHang = lstDonHang.Where(n => n.MaDonHang == maDH);
+                else
+                    lstDonHang = lstDonHang.Where(n => n.KhachHang.HoTen.Contains(tuKhoa));
+            }
+
+            // Lọc theo trạng thái giao hàng
+            // trangThai: 0 = Chưa giao, 1 = Đã giao
+            if (trangThai.HasValue)
+                lstDonHang = lstDonHang.Where(n => n.TinhTrangGiaoHang == trangThai);
+
+            ViewBag.TuKhoa = tuKhoa;
+            ViewBag.TrangThai = trangThai;
+            ViewBag.TongDon = lstDonHang.Count();
+
+            return View(lstDonHang.OrderByDescending(n => n.NgayDat).ToList());
         }
 
-        // 2. Xem chi tiết 1 đơn hàng (Mua những cây gì?)
+        // 2. Chi tiết đơn hàng
         public ActionResult ChiTietDonHang(int id)
         {
-            // Lấy đơn hàng theo mã
-            var donhang = data.DonHangs.SingleOrDefault(n => n.MaDonHang == id);
+            if (!IsAdmin()) return RedirectToAction("Login", "Admin");
 
-            // Lấy danh sách sản phẩm trong đơn đó
+            var donhang = data.DonHangs.SingleOrDefault(n => n.MaDonHang == id);
             var chitiet = data.ChiTietDonHangs.Where(n => n.MaDonHang == id).ToList();
 
-            // Để hiển thị thông tin chung đơn hàng ra View, ta dùng ViewBag
             ViewBag.DonHang = donhang;
-
             return View(chitiet);
         }
 
-        // 3. Duyệt đơn hàng (Xác nhận đã giao/đã thanh toán)
+        // 3. Duyệt đơn hàng
         [HttpGet]
         public ActionResult DuyetDonHang(int id)
         {
+            if (!IsAdmin()) return RedirectToAction("Login", "Admin");
+
             var donhang = data.DonHangs.SingleOrDefault(n => n.MaDonHang == id);
             if (donhang != null)
             {
-                // Cập nhật tình trạng
                 donhang.DaThanhToan = true;
-                donhang.TinhTrangGiaoHang = 1; // 1: Đã giao
+                donhang.TinhTrangGiaoHang = 1;
                 data.SubmitChanges();
             }
             return RedirectToAction("Index");

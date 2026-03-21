@@ -1,16 +1,144 @@
 ﻿@{
-    ViewBag.Title = "Xác nhận đơn hàng";
+    ViewBag.Title = "Đặt hàng thành công";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="jumbotron text-center">
-    <h1 class="display-3 text-success">Đặt hàng thành công!</h1>
-    <p class="lead">Cảm ơn bạn đã mua cây tại <strong>Green Shop</strong>.</p>
-    <hr>
-    <p>
-        Đơn hàng của bạn đã được ghi nhận. Chúng tôi sẽ liên hệ giao hàng trong thời gian sớm nhất.
-    </p>
-    <p class="lead">
-        <a class="btn btn-primary btn-lg" href="@Url.Action("Index", "GreenShop")" role="button">Tiếp tục mua sắm</a>
-    </p>
+<style>
+    .confirm-wrap {
+        min-height: 75vh;
+        background: #faf7f2;
+        display: flex;
+        align-items: center;
+        padding: 60px 0;
+    }
+
+    .confirm-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        padding: 50px 40px;
+        max-width: 560px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .checkmark-circle {
+        width: 90px; height: 90px;
+        background: linear-gradient(135deg, #2d6a4f, #52b788);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 24px;
+        font-size: 2.5rem;
+        animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    keyframes popIn {
+        0%   { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confirm-card h2 {
+        font-size: 1.6rem; font-weight: 800;
+        color: #1a3a2a; margin-bottom: 8px;
+    }
+
+    .confirm-card .subtitle {
+        color: #888; font-size: 0.95rem; margin-bottom: 24px;
+    }
+
+    .order-badge {
+        background: #f0faf4;
+        border: 1.5px dashed #52b788;
+        border-radius: 12px;
+        padding: 16px 24px;
+        margin-bottom: 28px;
+        display: inline-block;
+    }
+
+    .order-badge .label {
+        font-size: 0.8rem; color: #888; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    .order-badge .maDon {
+        font-size: 1.8rem; font-weight: 800;
+        color: #2d6a4f; letter-spacing: 2px;
+    }
+
+    .info-box {
+        background: #f9f9f9; border-radius: 12px;
+        padding: 16px 20px; margin-bottom: 28px; text-align: left;
+    }
+
+    .info-box p {
+        margin: 0; font-size: 0.9rem; color: #555; line-height: 2;
+    }
+
+    .info-box strong { color: #1a3a2a; }
+
+    .btn-home {
+        background: linear-gradient(135deg, #2d6a4f, #52b788);
+        color: #fff; border: none; border-radius: 50px;
+        padding: 13px 35px; font-size: 1rem; font-weight: 700;
+        text-decoration: none; transition: all 0.3s; display: inline-block;
+        margin: 5px;
+    }
+    .btn-home:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(45,106,79,0.4);
+        color: #fff; text-decoration: none;
+    }
+
+    .btn-lichsu {
+        background: transparent; color: #2d6a4f;
+        border: 1.5px solid #2d6a4f; border-radius: 50px;
+        padding: 12px 28px; font-size: 0.95rem; font-weight: 600;
+        text-decoration: none; transition: all 0.3s; display: inline-block;
+        margin: 5px;
+    }
+    .btn-lichsu:hover {
+        background: #2d6a4f; color: #fff; text-decoration: none;
+    }
+</style>
+
+<div class="confirm-wrap">
+    <div class="container">
+        <div class="confirm-card">
+
+            <!-- Icon check -->
+            <div class="checkmark-circle">✓</div>
+
+            <h2>Đặt hàng thành công! 🎉</h2>
+            <p class="subtitle">Cảm ơn bạn đã mua cây tại <strong>Green Shop</strong></p>
+
+            <!-- Mã đơn hàng -->
+            @if (TempData["MaDonHang"] != null)
+            {
+                <div class="order-badge">
+                    <div class="label">Mã đơn hàng của bạn</div>
+                    <div class="maDon">#@TempData["MaDonHang"]</div>
+                </div>
+            }
+
+            <!-- Thông tin -->
+            <div class="info-box">
+                <p>📦 <strong>Trạng thái:</strong> Đang xử lý</p>
+                <p>🚚 <strong>Giao hàng:</strong> Chúng tôi sẽ liên hệ sớm nhất</p>
+                <p>💳 <strong>Thanh toán:</strong> Khi nhận hàng (COD)</p>
+            </div>
+
+            <!-- Nút bấm -->
+            <div>
+                <a href="@Url.Action("Index", "GreenShop")" class="btn-home">
+                    🌿 Tiếp tục mua sắm
+                </a>
+                @if (Session["TaiKhoan"] != null)
+                {
+                    <a href="@Url.Action("LichSuDonHang", "NguoiDung")" class="btn-lichsu">
+                        📋 Xem lịch sử đơn hàng
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
 </div>

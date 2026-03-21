@@ -1,22 +1,124 @@
-﻿@{ Layout = null; } <!-- Trang login không cần menu chung -->
-<h2 style="text-align:center; color:red">ĐĂNG NHẬP HỆ THỐNG</h2>
-<div style="width:400px; margin:0 auto; border:1px solid #ccc; padding:20px;">
-    @using (Html.BeginForm())
-    {
-        @Html.ValidationSummary(true)
-        <div class="form-group">
-            <label>Tài khoản:</label>
-            <input type="text" name="username" class="form-control" />
-            <p style="color:red">@ViewData["Loi1"]</p>
-        </div>
-        <div class="form-group">
-            <label>Mật khẩu:</label>
-            <input type="password" name="password" class="form-control" />
-            <p style="color:red">@ViewData["Loi2"]</p>
-        </div>
-        <div style="text-align:center">
-            <input type="submit" value="Đăng nhập" class="btn btn-primary" />
-        </div>
-        <h4 style="color:red; text-align:center">@ViewBag.ThongBao</h4>
-    }
-</div>
+﻿@{
+    Layout = null; // Trang login không cần menu chung
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập Quản trị - Green Shop</title>
+
+    <!-- Link file css của Bootstrap (Đã có sẵn trong project MVC) -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        /* CSS tự viết để làm đẹp trang */
+        body {
+            background-color: #e8f5e9; /* Màu nền xanh lá nhạt cho hợp chủ đề cây cảnh */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1); /* Tạo bóng đổ 3D */
+        }
+
+            .login-card h3 {
+                color: #27ae60; /* Xanh lá đậm */
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 30px;
+                margin-top: 0;
+            }
+
+        .form-control {
+            border-radius: 6px;
+            height: 42px;
+        }
+
+        .btn-login {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            height: 45px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+            .btn-login:hover {
+                background-color: #219150;
+                color: white;
+            }
+
+        /* Định dạng lỗi màu đỏ cho đẹp */
+        .error-msg {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h3>
+            <i class="glyphicon glyphicon-leaf"></i> GREEN SHOP ADMIN
+        </h3>
+
+        <!-- Giữ nguyên vòng lặp form của bạn -->
+        @using (Html.BeginForm())
+        {
+            @Html.ValidationSummary(true)
+
+            <div class="form-group">
+                <label style="color: #333;">Tài khoản:</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="Nhập tài khoản..." autofocus />
+                </div>
+                <!-- Giữ nguyên biến báo lỗi 1 -->
+                <p class="error-msg">@ViewData["Loi1"]</p>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label style="color: #333;">Mật khẩu:</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." />
+                </div>
+                <!-- Giữ nguyên biến báo lỗi 2 -->
+                <p class="error-msg">@ViewData["Loi2"]</p>
+            </div>
+
+            <!-- Nếu có thông báo sai tài khoản mật khẩu thì hiện khung đỏ -->
+            if (ViewBag.ThongBao != null)
+            {
+                <div class="alert alert-danger text-center" style="padding: 10px; margin-top: 15px; margin-bottom: 0;">
+                    <strong>Lỗi!</strong> @ViewBag.ThongBao
+                </div>
+            }
+
+            <button type="submit" class="btn btn-login">
+                ĐĂNG NHẬP <i class="glyphicon glyphicon-log-in"></i>
+            </button>
+        }
+    </div>
+
+</body>
+</html>

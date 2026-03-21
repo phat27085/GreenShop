@@ -14,10 +14,10 @@
         <elementListCompartment Id="c974c9f4-6a79-41df-bbf8-34ff36d49cc7" absoluteBounds="6.265, 2.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="446307d6-5d02-49e6-bc3f-59d45c5ad31a" absoluteBounds="3.5, 5.5, 2, 1.9631982421875005">
+    <classShape Id="446307d6-5d02-49e6-bc3f-59d45c5ad31a" absoluteBounds="3.5, 5.5, 2, 1.7708968098958326">
       <DataClassMoniker Name="/GreenShopDataContext/DonHang" />
       <nestedChildShapes>
-        <elementListCompartment Id="1d4c5f29-89e9-41f6-b8e2-3d7cf620b8de" absoluteBounds="3.515, 5.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="1d4c5f29-89e9-41f6-b8e2-3d7cf620b8de" absoluteBounds="3.515, 5.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
     <classShape Id="b5425655-460f-4f5e-be13-4681abee84a6" absoluteBounds="0.75, 5.25, 2, 2.3478011067708344">
@@ -32,38 +32,38 @@
         <elementListCompartment Id="bc7835c9-5698-4081-95f0-996857ff6c85" absoluteBounds="0.765, 2.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="52f51311-8463-4227-98f0-dfa9a0bed06e" absoluteBounds="3.5, 1, 2, 2.9247054036458326">
-      <DataClassMoniker Name="/GreenShopDataContext/SanPham" />
-      <nestedChildShapes>
-        <elementListCompartment Id="7041d277-a9a2-473a-a03e-c0e41fa5cc27" absoluteBounds="3.515, 1.46, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <associationConnector edgePoints="[(5.5 : 6.83099609375); (6.46875 : 6.83099609375); (6.46875 : 3.20359537760417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 6.73484537760417); (6.46875 : 6.73484537760417); (6.46875 : 3.20359537760417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/GreenShopDataContext/DonHang/DonHang_ChiTietDonHang" />
       <nodes>
         <classShapeMoniker Id="446307d6-5d02-49e6-bc3f-59d45c5ad31a" />
         <classShapeMoniker Id="1b809a5e-7b15-40da-b6da-7c830f184351" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 6.48159912109375); (3.5 : 6.48159912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 6.38544840494792); (3.5 : 6.38544840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/GreenShopDataContext/KhachHang/KhachHang_DonHang" />
       <nodes>
         <classShapeMoniker Id="b5425655-460f-4f5e-be13-4681abee84a6" />
         <classShapeMoniker Id="446307d6-5d02-49e6-bc3f-59d45c5ad31a" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 2.41429768880208); (6.25 : 2.41429768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <classShape Id="32d21ad9-203f-4b2b-ae56-c18fc6ce2992" absoluteBounds="3.25, 1.125, 2, 2.5401025390625">
+      <DataClassMoniker Name="/GreenShopDataContext/SanPham" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3897f383-fb42-44c8-8cd4-102e6aee99e4" absoluteBounds="3.2649999999999997, 1.585, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.25 : 2.41429768880208); (6.25 : 2.41429768880208)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/GreenShopDataContext/SanPham/SanPham_ChiTietDonHang" />
       <nodes>
-        <classShapeMoniker Id="52f51311-8463-4227-98f0-dfa9a0bed06e" />
+        <classShapeMoniker Id="32d21ad9-203f-4b2b-ae56-c18fc6ce2992" />
         <classShapeMoniker Id="1b809a5e-7b15-40da-b6da-7c830f184351" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 2.47199625651042); (3.5 : 2.47199625651042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 2.47199625651042); (3.25 : 2.47199625651042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/GreenShopDataContext/LoaiSanPham/LoaiSanPham_SanPham" />
       <nodes>
         <classShapeMoniker Id="542ba187-7278-4677-b83c-6f434f967e39" />
-        <classShapeMoniker Id="52f51311-8463-4227-98f0-dfa9a0bed06e" />
+        <classShapeMoniker Id="32d21ad9-203f-4b2b-ae56-c18fc6ce2992" />
       </nodes>
     </associationConnector>
   </nestedChildShapes>

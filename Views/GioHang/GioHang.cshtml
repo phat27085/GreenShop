@@ -1,53 +1,260 @@
 ﻿@using GreenShop.Models
 @model List<GioHang>
-
 @{
     ViewBag.Title = "Giỏ hàng của bạn";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2 class="text-center text-success">GIỎ HÀNG CỦA BẠN</h2>
-
-<table class="table table-bordered">
-    <tr class="table-success">
-        <th>Mã SP</th>
-        <th>Tên sản phẩm</th>
-        <th>Ảnh bìa</th>
-        <th>Số lượng</th>
-        <th>Đơn giá</th>
-        <th>Thành tiền</th>
-        <th></th>
-    </tr>
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@item.iMaSP</td>
-            <td>@item.sTenSP</td>
-            <td>
-                <!-- Sửa item.AnhBia thành item.sAnhBia -->
-                <img src="@Url.Content("~/hinh/" + item.sAnhBia)" width="100" height="100" style="object-fit:cover" />
-            </td>
-            <td>
-                <!-- Form cập nhật số lượng -->
-                @using (Html.BeginForm("CapnhatGiohang", "GioHang", new { @iMaSP = item.iMaSP }))
-                {
-                    <input type="number" min="1" name="txtSoluong" value="@item.iSoLuong" style="width: 50px;" />
-                    <input type="submit" value="Cập nhật" class="btn btn-sm btn-primary" />
-                }
-            </td>
-            <td>@String.Format("{0:0,0}", item.dDonGia) VNĐ</td>
-            <td>@String.Format("{0:0,0}", item.dThanhTien) VNĐ</td>
-            <td>
-                <a href="@Url.Action("XoaGioHang", "GioHang", new { @iMaSP = item.iMaSP })" class="btn btn-danger btn-sm">Xóa</a>
-            </td>
-        </tr>
+<style>
+    .giohang-wrap {
+        background: #faf7f2;
+        padding: 40px 0 60px;
+        min-height: 70vh;
     }
-    <tr style="font-weight: bold; color:red">
-        <td colspan="4">Số lượng cây: @ViewBag.Tongsoluong</td>
-        <td colspan="3">Tổng tiền: @String.Format("{0:0,0}", ViewBag.Tongtien) VNĐ</td>
-    </tr>
-</table>
 
-<div class="text-center">
-    <a href="@Url.Action("DatHang", "GioHang")" class="btn btn-success btn-lg">ĐẶT HÀNG NGAY</a>
+    .giohang-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1a3a2a;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    .giohang-table {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .giohang-table thead tr {
+            background: #1a3a2a;
+            color: #fff;
+        }
+
+        .giohang-table thead th {
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .giohang-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+            .giohang-table tbody tr:hover {
+                background: #f9fdf9;
+            }
+
+        .giohang-table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            font-size: 0.92rem;
+            color: #333;
+            border: none;
+        }
+
+    .product-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .product-name {
+        font-weight: 600;
+        color: #1a3a2a;
+    }
+
+    .qty-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .qty-input {
+        width: 55px;
+        text-align: center;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 6px 8px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+    }
+
+        .qty-input:focus {
+            border-color: #52b788;
+            outline: none;
+        }
+
+    .btn-capnhat {
+        background: #f0faf4;
+        color: #2d6a4f;
+        border: 1.5px solid #b7e4c7;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-capnhat:hover {
+            background: #2d6a4f;
+            color: #fff;
+            border-color: #2d6a4f;
+        }
+
+    .btn-xoa {
+        background: #fff0f0;
+        color: #e74c3c;
+        border: 1.5px solid #fca5a5;
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+
+        .btn-xoa:hover {
+            background: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+            text-decoration: none;
+        }
+
+    .price-text {
+        color: #2d6a4f;
+        font-weight: 600;
+    }
+
+    .tong-row {
+        background: #f0faf4 !important;
+    }
+
+        .tong-row td {
+            padding: 16px !important;
+            font-weight: 700 !important;
+            color: #1a3a2a !important;
+            font-size: 0.95rem !important;
+            border-top: 2px solid #b7e4c7 !important;
+        }
+
+    .btn-dathang {
+        background: linear-gradient(135deg, #2d6a4f, #52b788);
+        color: #fff;
+        border: none;
+        padding: 14px 50px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+        letter-spacing: 1px;
+    }
+
+        .btn-dathang:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45,106,79,0.4);
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .btn-tieptuc {
+        background: transparent;
+        color: #1a3a2a;
+        border: 1.5px solid #1a3a2a;
+        padding: 13px 30px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+    }
+
+        .btn-tieptuc:hover {
+            background: #1a3a2a;
+            color: #fff;
+            text-decoration: none;
+        }
+</style>
+
+<div class="giohang-wrap">
+    <div class="container">
+        <h2 class="giohang-title">🛒 GIỎ HÀNG CỦA BẠN</h2>
+
+        <table class="giohang-table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Tên</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@Url.Content("~/hinh/" + item.sAnhBia)"
+                                 class="product-img" alt="@item.sTenSP" />
+                        </td>
+                        <td><span class="product-name">@item.sTenSP</span></td>
+                        <td><span class="price-text">@String.Format("{0:0,0}", item.dDonGia) ₫</span></td>
+                        <td>
+                            @using (Html.BeginForm("CapnhatGiohang", "GioHang", new { @iMaSP = item.iMaSP }))
+                            {
+                                <div class="qty-form">
+                                    <input type="number" min="1" name="txtSoluong"
+                                           value="@item.iSoLuong" class="qty-input" />
+                                    <button type="submit" class="btn-capnhat">Cập nhật</button>
+                                </div>
+                            }
+                        </td>
+                        <td><strong class="price-text">@String.Format("{0:0,0}", item.dThanhTien) ₫</strong></td>
+                        <td>
+                            <a href="@Url.Action("XoaGioHang", "GioHang", new { @iMaSP = item.iMaSP })"
+                               class="btn-xoa"
+                               onclick="return confirm('Xóa sản phẩm này khỏi giỏ hàng?')">
+                                Xóa
+                            </a>
+                        </td>
+                    </tr>
+                }
+                <tr class="tong-row">
+                    <td colspan="3">
+                        🌿 Tổng số: <strong>@ViewBag.Tongsoluong cây</strong>
+                    </td>
+                    <td colspan="3" style="text-align:right;">
+                        Tổng tiền: <span style="color:#2d6a4f; font-size:1.1rem;">
+                            @String.Format("{0:0,0}", ViewBag.Tongtien) ₫
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- BUTTONS -->
+        <div class="text-center" style="margin-top: 30px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="@Url.Action("SanPham", "GreenShop")" class="btn-tieptuc">
+                ← Tiếp tục mua sắm
+            </a>
+            <a href="@Url.Action("DatHang", "GioHang")" class="btn-dathang">
+                ĐẶT HÀNG NGAY →
+            </a>
+        </div>
+    </div>
 </div>

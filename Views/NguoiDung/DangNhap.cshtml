@@ -1,31 +1,158 @@
-﻿@{ ViewBag.Title = "Đăng nhập"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
 
-<h2 class="text-center text-primary">ĐĂNG NHẬP</h2>
+<style>
+    .dangnhap-wrap {
+        min-height: 80vh;
+        background: #faf7f2;
+        display: flex;
+        align-items: center;
+        padding: 40px 0;
+    }
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-    <div class="form-horizontal col-md-6 mx-auto border p-4 shadow-sm rounded">
-        <div class="text-danger text-center">@ViewBag.ThongBao</div>
+    .dangnhap-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        padding: 40px 40px 32px;
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+    }
 
-        <div class="form-group mb-3">
-            <label class="control-label">Tài khoản:</label>
-            <input type="text" name="TenDN" class="form-control" />
-            <span class="text-danger">@ViewData["Loi1"]</span>
-        </div>
+        .dangnhap-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a3a2a;
+            text-align: center;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
 
-        <div class="form-group mb-3">
-            <label class="control-label">Mật khẩu:</label>
-            <input type="password" name="MatKhau" class="form-control" />
-            <span class="text-danger">@ViewData["Loi2"]</span>
-        </div>
+        .dangnhap-card .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.88rem;
+            margin-bottom: 28px;
+        }
 
-        <div class="form-group text-center">
-            <input type="submit" value="Đăng nhập" class="btn btn-primary px-4" />
-        </div>
+    .divider {
+        border: none;
+        border-top: 1px solid #f0f0f0;
+        margin: 0 0 24px;
+    }
 
-        <div class="text-center mt-3">
-            Chưa có tài khoản? <a href="@Url.Action("DangKy", "NguoiDung")">Đăng ký ngay</a>
+    .form-group label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #1a3a2a;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .form-group .form-control {
+        border: 1.5px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.92rem;
+        transition: border-color 0.2s;
+        width: 100%;
+    }
+
+        .form-group .form-control:focus {
+            border-color: #52b788;
+            box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+            outline: none;
+        }
+
+    .text-danger {
+        font-size: 0.8rem;
+        margin-top: 3px;
+        display: block;
+    }
+
+    .btn-dangnhap {
+        background: linear-gradient(135deg, #2d6a4f, #52b788);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 0;
+        font-size: 1rem;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+
+        .btn-dangnhap:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45,106,79,0.35);
+        }
+
+    .dangnhap-footer {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 0.88rem;
+        color: #888;
+    }
+
+        .dangnhap-footer a {
+            color: #2d6a4f;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .dangnhap-footer a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="dangnhap-wrap">
+    <div class="container">
+        <div class="dangnhap-card">
+            <h2>🌿 ĐĂNG NHẬP</h2>
+            <p class="subtitle">Chào mừng bạn quay trở lại!</p>
+            <hr class="divider" />
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <!-- Tài khoản -->
+                <div class="form-group mb-3">
+                    <label>Tài khoản <span style="color:#e74c3c">*</span></label>
+                    <input type="text" name="TaiKhoan" class="form-control"
+                           placeholder="Nhập tên đăng nhập..." autofocus required />
+                    <span class="text-danger">@ViewData["Loi1"]</span>
+                </div>
+
+                <!-- Mật khẩu -->
+                <div class="form-group mb-3">
+                    <label>Mật khẩu <span style="color:#e74c3c">*</span></label>
+                    <input type="password" name="MatKhau" class="form-control"
+                           placeholder="••••••••" required />
+                    <span class="text-danger">@ViewData["Loi2"]</span>
+                </div>
+
+                <!-- Thông báo lỗi -->
+                if (ViewBag.ThongBao != null)
+                {
+                    <div class="alert alert-danger text-center" style="border-radius:8px; font-size:0.88rem; padding:10px;">
+                        ⚠️ @ViewBag.ThongBao
+                    </div>
+                }
+
+                <!-- Nút đăng nhập -->
+                <button type="submit" class="btn-dangnhap">Đăng nhập →</button>
+
+                <div class="dangnhap-footer">
+                    Chưa có tài khoản?
+                    <a href="@Url.Action("DangKy", "NguoiDung")">Đăng ký ngay</a>
+                </div>
+            }
         </div>
     </div>
-}
+</div>

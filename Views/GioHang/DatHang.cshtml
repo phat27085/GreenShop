@@ -6,51 +6,45 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2 class="text-center text-success">THÔNG TIN ĐƠN HÀNG</h2>
+<h2 class="text-center text-success" style="margin-top:20px; font-weight:800;">THÔNG TIN ĐƠN HÀNG</h2>
 
-<div class="row">
+<div class="row" style="margin-top:30px;">
     <!-- CỘT 1: THÔNG TIN KHÁCH HÀNG -->
-    <div class="col-md-6">
+    <div class="col-md-5">
         @{
-            // Lấy thông tin khách hàng từ Session
             KhachHang kh = (KhachHang)Session["TaiKhoan"];
         }
-        <h4 class="text-primary">Thông tin khách hàng</h4>
-        <div class="form-group">
+        <h4 class="text-primary" style="border-bottom: 2px solid #eee; padding-bottom:10px;">Thông tin khách hàng</h4>
+        <div class="form-group mb-2">
             <label>Họ tên khách hàng:</label>
             <input type="text" class="form-control" value="@kh.HoTen" readonly />
         </div>
-        <div class="form-group">
+        <div class="form-group mb-2">
             <label>Địa chỉ:</label>
             <input type="text" class="form-control" value="@kh.DiaChi" readonly />
         </div>
-        <div class="form-group">
+        <div class="form-group mb-3">
             <label>Điện thoại:</label>
             <input type="text" class="form-control" value="@kh.DienThoai" readonly />
         </div>
 
-        <!-- FORM ĐẶT HÀNG -->
+        <!-- FORM ĐẶT HÀNG (Đã xóa ngày giao hàng) -->
         @using (Html.BeginForm())
         {
-            @Html.ValidationSummary(true)
-            <div class="form-group">
-                <label class="text-danger font-weight-bold">Chọn ngày giao hàng (*):</label>
-                <!-- Quan trọng: name="NgayGiao" phải khớp với Controller -->
-                <input type="date" name="NgayGiao" class="form-control" required />
-            </div>
-            <br />
-            <input type="submit" value="ĐỒNG Ý ĐẶT HÀNG" class="btn btn-danger btn-lg btn-block" style="width:100%" />
+            @Html.AntiForgeryToken()
+            <p class="text-muted italic">(*) Đơn hàng sẽ được giao đến địa chỉ trên trong vòng 2-3 ngày làm việc.</p>
+            <input type="submit" value="XÁC NHẬN ĐẶT HÀNG" class="btn btn-danger btn-lg w-100" style="font-weight:bold;" />
         }
     </div>
 
     <!-- CỘT 2: DANH SÁCH MUA HÀNG -->
-    <div class="col-md-6">
-        <h4 class="text-primary">Giỏ hàng của bạn</h4>
-        <table class="table table-bordered">
-            <thead>
+    <div class="col-md-7">
+        <h4 class="text-primary" style="border-bottom: 2px solid #eee; padding-bottom:10px;">Giỏ hàng của bạn</h4>
+        <table class="table table-bordered shadow-sm">
+            <thead class="bg-light">
                 <tr>
                     <th>Tên cây</th>
-                    <th>SL</th>
+                    <th class="text-center">SL</th>
                     <th>Đơn giá</th>
                     <th>Thành tiền</th>
                 </tr>
@@ -60,14 +54,15 @@
                 {
                     <tr>
                         <td>@item.sTenSP</td>
-                        <td>@item.iSoLuong</td>
-                        <td>@String.Format("{0:0,0}", item.dDonGia)</td>
-                        <td>@String.Format("{0:0,0}", item.dThanhTien)</td>
+                        <td class="text-center">@item.iSoLuong</td>
+                        <td>@String.Format("{0:0,0}", item.dDonGia) ₫</td>
+                        <td>@String.Format("{0:0,0}", item.dThanhTien) ₫</td>
                     </tr>
                 }
                 <tr class="table-warning font-weight-bold text-danger">
-                    <td colspan="3">TỔNG TIỀN:</td>
-                    <td>@String.Format("{0:0,0}", ViewBag.Tongtien) VNĐ</td>
+                    <td colspan="3" class="text-end">TỔNG TIỀN THANH TOÁN:</td>
+                    <!-- Sử dụng biến tổng tính trực tiếp để tránh lỗi ViewBag null -->
+                    <td>@String.Format("{0:0,0}", Model.Sum(n => n.dThanhTien)) VNĐ</td>
                 </tr>
             </tbody>
         </table>

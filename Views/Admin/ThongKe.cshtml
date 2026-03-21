@@ -1,0 +1,204 @@
+﻿@using GreenShop.Models
+@{
+    ViewBag.Title = "Thống kê doanh thu";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary">THỐNG KÊ TỔNG QUAN</h2>
+<hr />
+
+<!-- 4 Ô THỐNG KÊ -->
+<div class="row text-center" style="margin-bottom: 30px;">
+    <div class="col-md-3">
+        <div class="panel panel-success">
+            <div class="panel-heading" style="background:#27ae60; color:white; padding:15px; border-radius:8px 8px 0 0;">
+                <h4>💰 Doanh thu</h4>
+            </div>
+            <div class="panel-body" style="background:#f9f9f9; padding:20px; border-radius:0 0 8px 8px;">
+                <h3 class="text-success">@String.Format("{0:0,0}", ViewBag.TongDoanhThu) VNĐ</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-info">
+            <div class="panel-heading" style="background:#2980b9; color:white; padding:15px; border-radius:8px 8px 0 0;">
+                <h4>📦 Đơn hàng</h4>
+            </div>
+            <div class="panel-body" style="background:#f9f9f9; padding:20px; border-radius:0 0 8px 8px;">
+                <h3 class="text-primary">@ViewBag.TongDonHang đơn</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-warning">
+            <div class="panel-heading" style="background:#f39c12; color:white; padding:15px; border-radius:8px 8px 0 0;">
+                <h4>👤 Khách hàng</h4>
+            </div>
+            <div class="panel-body" style="background:#f9f9f9; padding:20px; border-radius:0 0 8px 8px;">
+                <h3 class="text-warning">@ViewBag.TongKhachHang người</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-danger">
+            <div class="panel-heading" style="background:#e74c3c; color:white; padding:15px; border-radius:8px 8px 0 0;">
+                <h4>🌿 Sản phẩm</h4>
+            </div>
+            <div class="panel-body" style="background:#f9f9f9; padding:20px; border-radius:0 0 8px 8px;">
+                <h3 class="text-danger">@ViewBag.TongSanPham loại</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BIỂU ĐỒ CHART.JS -->
+<div class="row" style="margin-bottom: 30px;">
+
+    <!-- Biểu đồ cột: Doanh thu theo tháng -->
+    <div class="col-md-8">
+        <div class="panel panel-default">
+            <div class="panel-heading" style="background:#1a3a2a; color:white; padding:12px 15px; border-radius:8px 8px 0 0;">
+                <h4 style="margin:0;">📊 Biểu đồ doanh thu theo tháng</h4>
+            </div>
+            <div class="panel-body" style="background:#fff; padding:20px; border-radius:0 0 8px 8px;">
+                <canvas id="doanhThuChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ tròn: Tỉ lệ đơn hàng theo tháng -->
+    <div class="col-md-4">
+        <div class="panel panel-default">
+            <div class="panel-heading" style="background:#1a3a2a; color:white; padding:12px 15px; border-radius:8px 8px 0 0;">
+                <h4 style="margin:0;">🥧 Tỉ lệ đơn theo tháng</h4>
+            </div>
+            <div class="panel-body" style="background:#fff; padding:20px; border-radius:0 0 8px 8px;">
+                <canvas id="donHangChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BẢNG CHI TIẾT -->
+<h4 class="text-primary">📋 Chi tiết doanh thu theo tháng</h4>
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Tháng</th>
+            <th>Năm</th>
+            <th>Số đơn hàng</th>
+            <th>Doanh thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (ThongKeThang item in ViewBag.DoanhThuTheoThang)
+        {
+            <tr>
+                <td>Tháng @item.Thang</td>
+                <td>@item.Nam</td>
+                <td>@item.SoDon đơn</td>
+                <td class="text-success font-weight-bold">
+                    @String.Format("{0:0,0}", item.DoanhThu) VNĐ
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- CHART.JS CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+<script>
+    // ===== DỮ LIỆU TỪ VIEWBAG =====
+    var labels = [
+        @foreach (ThongKeThang item in ViewBag.DoanhThuTheoThang) {
+            @:  "Tháng @item.Thang/@item.Nam",
+        }
+    ];
+
+    var doanhThuData = [
+        @foreach (ThongKeThang item in ViewBag.DoanhThuTheoThang) {
+            @:  @item.DoanhThu,
+        }
+    ];
+
+    var donHangData = [
+        @foreach (ThongKeThang item in ViewBag.DoanhThuTheoThang) {
+            @:  @item.SoDon,
+        }
+    ];
+
+    // ===== BIỂU ĐỒ CỘT: DOANH THU =====
+    var ctx1 = document.getElementById('doanhThuChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: doanhThuData,
+                backgroundColor: 'rgba(45, 106, 79, 0.7)',
+                borderColor: 'rgba(45, 106, 79, 1)',
+                borderWidth: 2,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ' ' + context.parsed.y.toLocaleString('vi-VN') + ' VNĐ';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value.toLocaleString('vi-VN');
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // ===== BIỂU ĐỒ TRÒN: SỐ ĐƠN =====
+    var ctx2 = document.getElementById('donHangChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: donHangData,
+                backgroundColor: [
+                    '#2d6a4f', '#52b788', '#95d5b2',
+                    '#b7e4c7', '#d8f3dc', '#40916c'
+                ],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { font: { size: 11 } }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ' ' + context.label + ': ' + context.parsed + ' đơn';
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>

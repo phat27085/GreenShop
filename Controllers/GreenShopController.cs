@@ -1,53 +1,84 @@
 ﻿using GreenShop.Models;
-using System; // Thêm cái này để dùng String.IsNullOrEmpty
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
 public class GreenShopController : Controller
 {
-    // Lưu ý: Nếu tên máy bạn là Phat thì sửa Paht thành Phat nhé
     GreenShopDataContext data = new GreenShopDataContext("Data Source=Paht;Initial Catalog=GreenShop;Integrated Security=True;TrustServerCertificate=True");
 
-    // Action Index nhận 2 tham số:
-    // 1. searchString: Từ khóa tìm kiếm nhập từ khung search
-    // 2. MaLoai: ID loại cây khi bấm vào danh mục
     public ActionResult Index(string searchString, int? MaLoai)
     {
-        // 1. Tạo câu truy vấn cơ sở: Lấy tất cả sản phẩm
-        var sanphams = from p in data.SanPhams select p;
+        var sanphams = from p in data.SanPhams
+                       where p.IsDeleted == false || p.IsDeleted == null
+                       select p;
 
-        // 2. Nếu có từ khóa tìm kiếm (người dùng có nhập vào ô tìm kiếm)
         if (!String.IsNullOrEmpty(searchString))
-        {
-            // Lọc theo tên sản phẩm chứa từ khóa
             sanphams = sanphams.Where(s => s.TenSP.Contains(searchString));
-        }
 
-        // 3. Nếu có chọn loại sản phẩm (người dùng bấm vào danh mục bên cạnh)
         if (MaLoai != null)
-        {
-            // Lọc theo mã loại
             sanphams = sanphams.Where(s => s.MaLoai == MaLoai);
-        }
 
-        // 4. Sắp xếp giảm dần theo ngày cập nhật (Mới nhất lên đầu)
-        var ketqua = sanphams.OrderByDescending(a => a.NgayCapNhat).ToList();
-
-        // 5. Gửi thêm Danh sách Loại sản phẩm sang View để làm Menu bên trái (nếu cần)
+        var ketqua = sanphams.OrderByDescending(a => a.NgayCapNhat).Take(8).ToList();
         ViewBag.CacLoai = data.LoaiSanPhams.ToList();
-
         return View(ketqua);
     }
 
-    // Trang chi tiết sản phẩm (Giữ nguyên)
     public ActionResult ChiTiet(int id)
     {
-        var sp = data.SanPhams.SingleOrDefault(n => n.MaSP == id);
-        if (sp == null)
-        {
-            return HttpNotFound();
-        }
+        var sp = data.SanPhams.SingleOrDefault(n => n.MaSP == id && (n.IsDeleted == false || n.IsDeleted == null));
+        if (sp == null) return HttpNotFound();
         return View(sp);
+    }
+
+    public ActionResult SanPham(string tuKhoa, int? maLoai, int trang = 1, string sapXep = "moi")
+    {
+        int soSPMoiTrang = 8;
+
+        ViewBag.MaLoai = new SelectList(
+            data.LoaiSanPhams.OrderBy(n => n.TenLoai).Take(8).ToList(),
+            "MaLoai", "TenLoai");
+
+        var dsSP = data.SanPhams
+            .Where(n => n.IsDeleted == false || n.IsDeleted == null)
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(tuKhoa))
+            dsSP = dsSP.Where(n => n.TenSP.Contains(tuKhoa));
+
+        if (maLoai.HasValue)
+            dsSP = dsSP.Where(n => n.MaLoai == maLoai);
+
+        // ✅ SẮP XẾP
+        switch (sapXep)
+        {
+            case "gia-tang":
+                dsSP = dsSP.OrderBy(n => n.GiaBan);
+                break;
+            case "gia-giam":
+                dsSP = dsSP.OrderByDescending(n => n.GiaBan);
+                break;
+            default: // "moi"
+                dsSP = dsSP.OrderByDescending(n => n.NgayCapNhat);
+                break;
+        }
+
+        int tongSP = dsSP.Count();
+        int tongTrang = (int)Math.Ceiling((double)tongSP / soSPMoiTrang);
+
+        var spTheoTrang = dsSP
+            .Skip((trang - 1) * soSPMoiTrang)
+            .Take(soSPMoiTrang)
+            .ToList();
+
+        ViewBag.TuKhoa = tuKhoa;
+        ViewBag.MaLoaiDaChon = maLoai;
+        ViewBag.TrangHienTai = trang;
+        ViewBag.TongTrang = tongTrang;
+        ViewBag.TongSP = tongSP;
+        ViewBag.SapXep = sapXep;
+
+        return View(spTheoTrang);
     }
 }

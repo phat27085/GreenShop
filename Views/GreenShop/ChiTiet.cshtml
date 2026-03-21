@@ -1,60 +1,280 @@
 ﻿@model GreenShop.Models.SanPham
 
 @{
-    ViewBag.Title = "Chi tiết sản phẩm: " + Model.TenSP;
+    ViewBag.Title = "Chi tiết: " + Model.TenSP;
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container" style="margin-top: 30px;">
-    <div class="row">
-        <!-- CỘT 1: HÌNH ẢNH SẢN PHẨM -->
-        <div class="col-md-5">
-            <div class="card shadow-sm">
-                <!-- Hiển thị ảnh to -->
-                <img src="@Url.Content("~/hinh/" + Model.AnhBia)" class="img-fluid" style="width:100%; height:400px; object-fit:cover;" alt="@Model.TenSP" />
-            </div>
-        </div>
+<!-- Font Awesome để hiện Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 
-        <!-- CỘT 2: THÔNG TIN CHI TIẾT & NÚT MUA -->
-        <div class="col-md-7">
-            <h2 class="text-success" style="font-weight:bold">@Model.TenSP</h2>
+<style>
+    :root {
+        --primary-green: #2d6a4f;
+        --light-green: #52b788;
+        --bg-cream: #faf7f2;
+        --text-dark: #1a3a2a;
+    }
 
-            <h3 class="text-danger" style="margin: 20px 0;">
-                Giá bán: @String.Format("{0:0,0}", Model.GiaBan) VNĐ
-            </h3>
+    .chitiet-wrap {
+        background: var(--bg-cream);
+        padding: 40px 0 80px;
+    }
 
-            <p><strong>Ngày cập nhật:</strong> @String.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)</p>
-            <p><strong>Tình trạng:</strong> @(Model.SoLuongTon > 0 ? "Còn hàng" : "Hết hàng")</p>
+    /* BREADCRUMB */
+    .breadcrumb-wrap {
+        background: #fff;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 30px;
+    }
 
-            <!-- Khung thông tin chăm sóc cây (Đúng yêu cầu đề tài) -->
-            <div class="alert alert-info">
-                <h5><i class="glyphicon glyphicon-leaf"></i> Hướng dẫn chăm sóc:</h5>
-                <ul style="list-style-type: none; padding-left: 0;">
-                    <li><strong> Nước:</strong> @Model.NhuCauNuoc</li>
-                    <li><strong> Ánh sáng:</strong> @Model.NhuCauAnhSang</li>
-                    <li><strong> Độ khó:</strong> @Model.DoKhoChamSoc</li>
-                </ul>
-            </div>
+        .breadcrumb-wrap a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
 
-            <p><strong>Mô tả sản phẩm:</strong></p>
-            <div style="text-align:justify;">
-                @Html.Raw(Model.MoTa)
-            </div>
+        .breadcrumb-wrap span {
+            margin: 0 10px;
+            color: #ccc;
+        }
 
-            <hr />
+    /* LAYOUT CHÍNH */
+    .product-detail-card {
+        background: #fff;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        padding: 30px;
+    }
 
-            <!-- CÁC NÚT BẤM -->
-            <div class="form-group">
-                <!-- Nút Thêm vào giỏ -->
-                <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = Model.MaSP, strURL = Request.Url.ToString() })" class="btn btn-primary btn-lg">
-                    <i class="glyphicon glyphicon-shopping-cart"></i> Đặt mua ngay
-                </a>
+    /* ẢNH */
+    .main-img-wrap {
+        border-radius: 16px;
+        overflow: hidden;
+        height: 450px;
+        background: #f9f9f9;
+        border: 1px solid #f0f0f0;
+    }
 
-                <!-- Nút Quay về -->
-                <a href="@Url.Action("Index", "GreenShop")" class="btn btn-default btn-lg">
-                    Quay về trang chủ
-                </a>
+        .main-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    /* THÔNG TIN */
+    .product-loai-tag {
+        display: inline-block;
+        background: #d8f3dc;
+        color: var(--primary-green);
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        padding: 5px 15px;
+        border-radius: 50px;
+        margin-bottom: 15px;
+    }
+
+    .product-ten-h1 {
+        font-size: 2.2rem;
+        color: var(--text-dark);
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .product-gia-big {
+        font-size: 2rem;
+        color: var(--primary-green);
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    /* SỐ LƯỢNG & MUA HÀNG */
+    .purchase-section {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #eee;
+    }
+
+    .qty-picker {
+        display: inline-flex;
+        align-items: center;
+        background: #f8f9fa;
+        border-radius: 50px;
+        padding: 8px 15px;
+        margin-right: 15px;
+    }
+
+        .qty-picker button {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 1rem;
+            cursor: pointer;
+            width: 30px;
+        }
+
+        .qty-picker input {
+            width: 50px;
+            border: none;
+            background: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+    .btn-add-cart {
+        background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-add-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45,106,79,0.3);
+        }
+
+    /* TIỆN ÍCH */
+    .trust-badges {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .badge-item {
+        font-size: 0.85rem;
+        color: #666;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .badge-item i {
+            color: var(--light-green);
+        }
+
+    .mota-content {
+        color: #555;
+        line-height: 1.7;
+        margin: 20px 0;
+    }
+</style>
+
+<div class="breadcrumb-wrap">
+    <div class="container">
+        <a href="@Url.Action("Index", "GreenShop")">Trang chủ</a>
+        <span>/</span>
+        <a href="@Url.Action("SanPham", "GreenShop")">Cây cảnh</a>
+        <span>/</span>
+        <strong>@Model.TenSP</strong>
+    </div>
+</div>
+
+<div class="chitiet-wrap">
+    <div class="container">
+        <div class="product-detail-card">
+            <div class="row">
+                <!-- TRÁI: ẢNH -->
+                <div class="col-md-5">
+                    <div class="main-img-wrap">
+                        <img src="@Url.Content("~/hinh/" + Model.AnhBia)" alt="@Model.TenSP" />
+                    </div>
+                </div>
+
+                <!-- PHẢI: THÔNG TIN -->
+                <div class="col-md-7">
+                    @if (Model.LoaiSanPham != null)
+                    {
+                        <span class="product-loai-tag">@Model.LoaiSanPham.TenLoai</span>
+                    }
+
+                    <h1 class="product-ten-h1">@Model.TenSP</h1>
+
+                    <div class="product-gia-big">@String.Format("{0:0,0}", Model.GiaBan) ₫</div>
+
+                    <div class="mb-3">
+                        @if (Model.SoLuongTon > 0)
+                        {
+                            <span class="badge bg-success" style="border-radius:20px; padding: 6px 15px;">✓ Còn hàng (@Model.SoLuongTon)</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger" style="border-radius:20px; padding: 6px 15px;">✗ Hết hàng</span>
+                        }
+                        <small class="ms-3 text-muted">Cập nhật: @String.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)</small>
+                    </div>
+
+                    <div class="mota-content">
+                        <strong class="d-block text-dark mb-1">Giới thiệu:</strong>
+                        <p>@Html.Raw(Model.MoTa)</p>
+                    </div>
+
+                    <div class="trust-badges">
+                        <div class="badge-item"><i class="fa fa-truck"></i> Giao hàng trong 2H</div>
+                        <div class="badge-item"><i class="fa fa-leaf"></i> Cây khỏe sạch bệnh</div>
+                        <div class="badge-item"><i class="fa fa-shield-alt"></i> Bảo hành 7 ngày</div>
+                        <div class="badge-item"><i class="fa fa-headset"></i> Tư vấn miễn phí</div>
+                    </div>
+
+                    <!-- PHẦN CHỌN SỐ LƯỢNG VÀ MUA HÀNG -->
+                    @if (Model.SoLuongTon > 0)
+                    {
+                        <div class="purchase-section">
+                            @using (Html.BeginForm("ThemGioHang", "GioHang", new { iMaSP = Model.MaSP, strURL = Request.Url.ToString() }))
+                            {
+                                <div class="d-flex align-items-center">
+                                    <div class="qty-picker">
+                                        <button type="button" id="btnMinus"><i class="fa fa-minus"></i></button>
+                                        <!-- Quan trọng: name="txtSoluong" để gửi dữ liệu -->
+                                        <input type="number" id="txtSoluong" name="txtSoluong" value="1" min="1" max="@Model.SoLuongTon" readonly />
+                                        <button type="button" id="btnPlus"><i class="fa fa-plus"></i></button>
+                                    </div>
+
+                                    <button type="submit" class="btn-add-cart">
+                                        <i class="fa fa-shopping-cart me-2"></i> THÊM VÀO GIỎ HÀNG
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    <a href="@Url.Action("SanPham", "GreenShop")" class="d-inline-block mt-4 text-muted text-decoration-none">
+                        <i class="fa fa-arrow-left"></i> Quay lại cửa hàng
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    // Xử lý nút tăng giảm số lượng
+    const btnPlus = document.getElementById('btnPlus');
+    const btnMinus = document.getElementById('btnMinus');
+    const txtQty = document.getElementById('txtSoluong');
+    const maxStock = parseInt(txtQty.getAttribute('max'));
+
+    btnPlus.addEventListener('click', () => {
+        let current = parseInt(txtQty.value);
+        if (current < maxStock) {
+            txtQty.value = current + 1;
+        }
+    });
+
+    btnMinus.addEventListener('click', () => {
+        let current = parseInt(txtQty.value);
+        if (current > 1) {
+            txtQty.value = current - 1;
+        }
+    });
+</script>

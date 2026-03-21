@@ -30,7 +30,7 @@ namespace GreenShop.Controllers
         {
             // Gán các giá trị
             var hoten = collection["HoTenKH"];
-            var tendn = collection["TenDN"];
+            var tendn = collection["TaiKhoan"];  
             var matkhau = collection["MatKhau"];
             var matkhaunhaplai = collection["MatKhauNhapLai"];
             var email = collection["Email"];
@@ -76,7 +76,7 @@ namespace GreenShop.Controllers
         [HttpPost]
         public ActionResult DangNhap(FormCollection collection)
         {
-            var tendn = collection["TenDN"];
+            var tendn = collection["TaiKhoan"];
             var matkhau = collection["MatKhau"];
 
             if (String.IsNullOrEmpty(tendn)) { ViewData["Loi1"] = "Phải nhập tên đăng nhập"; }
@@ -103,6 +103,38 @@ namespace GreenShop.Controllers
         {
             Session["TaiKhoan"] = null;
             return RedirectToAction("Index", "GreenShop");
+        }
+        // 7. LỊCH SỬ ĐƠN HÀNG
+        public ActionResult LichSuDonHang()
+        {
+            // Kiểm tra đăng nhập
+            if (Session["TaiKhoan"] == null)
+            {
+                return RedirectToAction("DangNhap", "NguoiDung");
+            }
+
+            // Lấy thông tin khách hàng từ Session
+            KhachHang kh = (KhachHang)Session["TaiKhoan"];
+
+            // Truy vấn danh sách đơn hàng của khách hàng này (sắp xếp mới nhất lên đầu)
+            var lichsu = data.DonHangs.Where(n => n.MaKH == kh.MaKH).OrderByDescending(n => n.NgayDat).ToList();
+
+            return View(lichsu);
+        }
+
+        // 8. CHI TIẾT ĐƠN HÀNG ĐÃ ĐẶT
+        public ActionResult ChiTietDonHangDaDat(int id)
+        {
+            if (Session["TaiKhoan"] == null) return RedirectToAction("DangNhap", "NguoiDung");
+
+            // Lấy danh sách chi tiết đơn hàng
+            var chiTiet = data.ChiTietDonHangs.Where(n => n.MaDonHang == id).ToList();
+
+            // THÊM DÒNG NÀY: Tính tổng tiền của đơn hàng
+            ViewBag.Tongtien = chiTiet.Sum(n => n.SoLuong * n.DonGia);
+
+            ViewBag.DonHang = data.DonHangs.SingleOrDefault(n => n.MaDonHang == id);
+            return View(chiTiet);
         }
     }
 }

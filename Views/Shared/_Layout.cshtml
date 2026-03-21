@@ -3,36 +3,103 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <title>@ViewBag.Title - GREEN SHOP</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Thêm Font Awesome để hiển thị icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* CSS căn giữa tuyệt đối cho Menu trên máy tính */
+        @@media (min-width: 992px) {
+            .navbar .container {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .navbar-collapse {
+                display: flex !important;
+                flex-basis: auto;
+            }
+
+            /* Căn giữa tuyệt đối cụm Trang chủ - Sản phẩm */
+            .navbar-nav.mx-auto {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                margin: 0 !important;
+                display: flex;
+                flex-direction: row;
+            }
+
+            /* Đẩy cụm tài khoản/giỏ hàng về bên phải */
+            .navbar-nav.ml-auto {
+                margin-left: auto !important;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        /* Tinh chỉnh giao diện chữ và hiệu ứng */
+        .nav-link {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #444 !important;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #28a745 !important;
+        }
+
+        .nav-item.active .nav-link {
+            color: #28a745 !important;
+            font-weight: bold;
+        }
+
+        .navbar-brand {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        /* Style cho giỏ hàng */
+        .cart-badge {
+            background: #eef9f1;
+            padding: 5px 12px;
+            border-radius: 50px;
+            color: #28a745 !important;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
         <div class="container">
-            <!-- Sửa "Application Name" thành Logo hoặc Tên Shop -->
+            <!-- LOGO BÊN TRÁI -->
             <a class="navbar-brand" href="@Url.Action("Index", "GreenShop")" style="font-weight: bold; color: #28a745;">
                 🌿 GREEN SHOP
             </a>
+
+            <!-- NÚT BẤM KHI THU NHỎ (MOBILE) -->
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <!-- Menu chính (Đã rút gọn) -->
+                <!-- CỤM GIỮA: TRANG CHỦ & SẢN PHẨM (Căn giữa tuyệt đối) -->
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="@Url.Action("Index", "GreenShop")">Trang chủ</a>
+                    <li class="nav-item @(ViewContext.RouteData.Values["action"].ToString() == "Index" ? "active" : "")">
+                        <a class="nav-link" href="@Url.Action("Index", "GreenShop")" style="padding: 0 20px;">Trang chủ</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Sản phẩm</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Về chúng tôi</a>
+                    <li class="nav-item @(ViewContext.RouteData.Values["action"].ToString() == "SanPham" ? "active" : "")">
+                        <a class="nav-link" href="@Url.Action("SanPham", "GreenShop")" style="padding: 0 20px;">Sản phẩm</a>
                     </li>
                 </ul>
 
-                <!-- Menu bên phải: Đăng nhập & Giỏ hàng -->
-                <ul class="navbar-nav">
+                <!-- CỤM PHẢI: TÀI KHOẢN & GIỎ HÀNG -->
+                <ul class="navbar-nav ml-auto">
                     @if (Session["TaiKhoan"] == null)
                     {
                         <li class="nav-item">
@@ -45,24 +112,39 @@
                     else
                     {
                         GreenShop.Models.KhachHang kh = (GreenShop.Models.KhachHang)Session["TaiKhoan"];
-                        <li class="nav-item"><a class="nav-link text-success">Chào, @kh.HoTen</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("DangXuat", "NguoiDung")">Đăng xuất</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link text-success" style="font-weight:bold">Chào, @kh.HoTen</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("LichSuDonHang", "NguoiDung")">
+                                <i class="fa fa-history"></i> Lịch sử
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="@Url.Action("DangXuat", "NguoiDung")">Đăng xuất</a>
+                        </li>
                     }
                     <li class="nav-item">
-                        <a class="nav-link" href="@Url.Action("GioHang", "GioHang")">
-                            🛒 Giỏ hàng (0)
+                        <a class="nav-link cart-badge" href="@Url.Action("GioHang", "GioHang")" style="font-weight:bold;">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span>(@(Session["GioHang"] != null ? ((List<GreenShop.Models.GioHang>)Session["GioHang"]).Sum(n => n.iSoLuong) : 0))</span>
                         </a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
-    <div class="container body-content">
+
+    <!-- PHẦN NỘI DUNG CHÍNH -->
+    <div class="body-content">
         @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
-        </footer>
+
+        <div class="container">
+            <hr />
+            <footer>
+                <p>&copy; @DateTime.Now.Year - 23628 - DH23KPM01</p>
+            </footer>
+        </div>
     </div>
 
     @Scripts.Render("~/bundles/jquery")

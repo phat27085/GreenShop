@@ -1,94 +1,126 @@
 ﻿@model IEnumerable<GreenShop.Models.SanPham>
-
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Quản lý Sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 
-<p>
+<h2>Danh sách Sản phẩm</h2>
+
 <p>
     @Html.ActionLink("Thêm mới sản phẩm", "ThemMoiSanPham", null, new { @class = "btn btn-primary" })
 </p>
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.TenSP)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.GiaBan)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.MoTa)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.AnhBia)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.NgayCapNhat)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.SoLuongTon)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.DoKhoChamSoc)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.NhuCauNuoc)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.NhuCauAnhSang)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.MaLoai)
-        </th>
-        <th></th>
-    </tr>
+
+<!-- FORM TÌM KIẾM -->
+@using (Html.BeginForm("Index", "Admin", FormMethod.Get))
+{
+    <div class="row" style="margin-bottom: 15px;">
+        <div class="col-md-4">
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa"
+                   class="form-control" placeholder="🔍 Tìm theo tên cây..." />
+        </div>
+        <div class="col-md-3">
+            @Html.DropDownList("maLoai",
+                          ViewBag.MaLoai as SelectList,
+                          "-- Tất cả loại cây --",
+                          new { @class = "form-control" })
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+            <a href="@Url.Action("Index")" class="btn btn-default">Xóa lọc</a>
+        </div>
+    </div>
+}
+
+<table class="table table-hover">
+    <thead class="thead-light">
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá bán</th>
+            <th>Ảnh bìa</th>
+            <th>Số lượng</th>
+            <th>Loại cây</th>
+            <th>Trạng thái</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
 
     @foreach (var item in Model)
     {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.TenSP)
-            </td>
-            <td>
-                @String.Format("{0:0,0}", item.GiaBan) VNĐ
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.MoTa)
-            </td>
-            <td>
-                <img src="@Url.Content("~/hinh/" + item.AnhBia)" width="100" height="100" style="object-fit:cover" />
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NgayCapNhat)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.SoLuongTon)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DoKhoChamSoc)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NhuCauNuoc)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NhuCauAnhSang)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.MaLoai)
-            </td>
-           <td>
-    <!-- Nút Sửa -->
-    <a href="@Url.Action("Sua", "Admin", new { id = item.MaSP })" class="btn btn-warning btn-sm">Sửa</a>
-    
-    <!-- Nút Chi tiết -->
-    <a href="@Url.Action("ChiTiet", "GreenShop", new { id = item.MaSP })" class="btn btn-info btn-sm">Xem</a>
+        bool isDeleted = item.IsDeleted.HasValue && item.IsDeleted.Value;
 
-    <!-- Nút Xóa -->
-    <a href="@Url.Action("Xoa", "Admin", new { id = item.MaSP })" class="btn btn-danger btn-sm">Xóa</a>
-</td>
+        <tr style="@(isDeleted ? "background-color: #f8f9fa; color: #adb5bd; opacity: 0.8;" : "")">
+            <td><strong>@item.TenSP</strong></td>
+            <td><span class="text-success">@String.Format("{0:0,0}", item.GiaBan) ₫</span></td>
+            <td>
+                <img src="@Url.Content("~/hinh/" + item.AnhBia)" width="70" height="70"
+                     style="object-fit:cover; border-radius:5px;" />
+            </td>
+            <td>@item.SoLuongTon</td>
+            <td>@(item.LoaiSanPham != null ? item.LoaiSanPham.TenLoai : "Chưa phân loại")</td>
+
+            <td>
+                @if (isDeleted)
+                {
+                    <span style="background-color:#dc3545;color:white;padding:5px 10px;border-radius:20px;font-size:12px;">Đã ẩn</span>
+                }
+                else
+                {
+                    <span style="background-color:#28a745;color:white;padding:5px 10px;border-radius:20px;font-size:12px;">Đang bán</span>
+                }
+            </td>
+
+            <td>
+                @if (isDeleted)
+                {
+                    <!-- ĐÃ ẨN: Khôi phục + Xóa vĩnh viễn -->
+                    <a href="@Url.Action("KhoiPhuc", "Admin", new { id = item.MaSP })"
+                       class="btn btn-info btn-sm" title="Khôi phục">
+                        <i class="fa fa-undo"></i> Khôi phục
+                    </a>
+
+                    <a href="@Url.Action("XoaVinhVien", "Admin", new { id = item.MaSP })"
+                       class="btn btn-dark btn-sm"
+                       onclick="return confirm('Xóa vĩnh viễn? Không thể hoàn tác!');"
+                       title="Xóa vĩnh viễn">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                }
+                else
+                {
+                    <!-- ĐANG BÁN: Sửa + Ẩn + Xóa vĩnh viễn -->
+                    <a href="@Url.Action("Sua", "Admin", new { id = item.MaSP })"
+                       class="btn btn-warning btn-sm" title="Chỉnh sửa">
+                        <i class="fa fa-edit"></i>
+                    </a>
+
+                    <!-- ✅ Nút Ẩn dùng form POST, không chuyển trang -->
+                    using (Html.BeginForm("AnSanPham", "Admin", new { id = item.MaSP }, FormMethod.Post, new { style = "display:inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Ẩn sản phẩm này khỏi trang khách hàng?');"
+                                title="Tạm ẩn">
+                            <i class="fa fa-eye-slash"></i> Ẩn
+                        </button>
+                    }
+
+                    <a href="@Url.Action("XoaVinhVien", "Admin", new { id = item.MaSP })"
+                       class="btn btn-outline-secondary btn-sm"
+                       onclick="return confirm('Xóa vĩnh viễn khỏi hệ thống?');"
+                       title="Xóa vĩnh viễn">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                }
+            </td>
         </tr>
     }
-
 </table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">
+        Không tìm thấy sản phẩm nào phù hợp!
+    </div>
+}

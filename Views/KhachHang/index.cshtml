@@ -1,0 +1,57 @@
+﻿@model IEnumerable<GreenShop.Models.KhachHang>
+@{
+    ViewBag.Title = "Quản lý Khách hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary">DANH SÁCH KHÁCH HÀNG</h2>
+
+<!-- FORM TÌM KIẾM -->
+@using (Html.BeginForm("Index", "KhachHang", FormMethod.Get))
+{
+    <div class="row" style="margin-bottom: 15px;">
+        <div class="col-md-4">
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa"
+                   class="form-control" placeholder="🔍 Tìm theo tên, tài khoản, SĐT..." />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+            <a href="@Url.Action("Index")" class="btn btn-default">Xóa lọc</a>
+        </div>
+    </div>
+}
+
+<p>Tổng số: <strong class="text-primary">@Model.Count()</strong> khách hàng</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã KH</th>
+            <th>Họ tên</th>
+            <th>Tài khoản</th>
+            <th>Email</th>
+            <th>Điện thoại</th>
+            <th>Địa chỉ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaKH</td>
+                <td>@item.HoTen</td>
+                <td>@item.TaiKhoan</td>
+                <td>@item.Email</td>
+                <td>@item.DienThoai</td>
+                <td>@item.DiaChi</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">
+        Không tìm thấy khách hàng nào!
+    </div>
+}

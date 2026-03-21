@@ -1,7 +1,35 @@
 ﻿@model IEnumerable<GreenShop.Models.DonHang>
-@{ ViewBag.Title = "Quản lý đơn hàng"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
 
 <h2 class="text-center text-primary">DANH SÁCH ĐƠN ĐẶT HÀNG</h2>
+
+<!-- FORM TÌM KIẾM + LỌC -->
+@using (Html.BeginForm("Index", "QuanLyDonHang", FormMethod.Get))
+{
+    <div class="row" style="margin-bottom: 15px;">
+        <div class="col-md-4">
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa"
+                   class="form-control" placeholder="🔍 Tìm theo tên KH hoặc mã đơn..." />
+        </div>
+        <div class="col-md-3">
+            <select name="trangThai" class="form-control">
+                <option value="">-- Tất cả trạng thái --</option>
+                <option value="0" @(ViewBag.TrangThai != null && ViewBag.TrangThai == 0 ? "selected" : "")>Chưa giao</option>
+                <option value="1" @(ViewBag.TrangThai != null && ViewBag.TrangThai == 1 ? "selected" : "")>Đã giao</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success">Tìm kiếm</button>
+            <a href="@Url.Action("Index")" class="btn btn-default">Xóa lọc</a>
+        </div>
+    </div>
+}
+
+<!-- TỔNG SỐ -->
+<p>Tìm thấy <strong class="text-primary">@ViewBag.TongDon</strong> đơn hàng</p>
 
 <table class="table table-bordered table-hover">
     <thead class="table-dark">
@@ -19,33 +47,47 @@
         {
             <tr>
                 <td>@item.MaDonHang</td>
-                <!-- Hiển thị tên khách hàng thay vì MaKH -->
                 <td>@item.KhachHang.HoTen</td>
                 <td>@String.Format("{0:dd/MM/yyyy}", item.NgayDat)</td>
-
                 <td>
                     @if (item.DaThanhToan == true)
-                    {<span class="text-success">Đã TT</span> }
+                    {
+                        <span class="text-success">Đã TT</span>
+                    }
                     else
-                    { <span class="text-danger">Chưa TT</span>}
+                    {
+                        <span class="text-danger">Chưa TT</span>
+                    }
                 </td>
-
                 <td>
                     @if (item.TinhTrangGiaoHang == 1)
-                    {<span class="text-success">Đã giao</span> }
+                    {
+                        <span class="text-success">Đã giao</span>
+                    }
                     else
-                    { <span class="text-warning">Chưa giao</span>}
+                    {
+                        <span class="text-warning">Chưa giao</span>
+                    }
                 </td>
-
                 <td>
-                    <a href="@Url.Action("ChiTietDonHang", "QuanLyDonHang", new { id = item.MaDonHang })" class="btn btn-info btn-sm">Xem chi tiết</a>
+                    <a href="@Url.Action("ChiTietDonHang", "QuanLyDonHang", new { id = item.MaDonHang })"
+                       class="btn btn-info btn-sm">Xem chi tiết</a>
 
                     @if (item.TinhTrangGiaoHang == 0)
                     {
-                        <a href="@Url.Action("DuyetDonHang", "QuanLyDonHang", new { id = item.MaDonHang })" class="btn btn-success btn-sm" onclick="return confirm('Xác nhận đơn hàng này đã giao?')">Duyệt đơn</a>
+                        <a href="@Url.Action("DuyetDonHang", "QuanLyDonHang", new { id = item.MaDonHang })"
+                           class="btn btn-success btn-sm"
+                           onclick="return confirm('Xác nhận đơn hàng này đã giao?')">Duyệt đơn</a>
                     }
                 </td>
             </tr>
         }
     </tbody>
 </table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">
+        Không tìm thấy đơn hàng nào phù hợp!
+    </div>
+}

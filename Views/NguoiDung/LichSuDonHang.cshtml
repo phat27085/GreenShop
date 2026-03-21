@@ -1,0 +1,116 @@
+﻿@using GreenShop.Models
+@model IEnumerable<DonHang>
+@{
+    ViewBag.Title = "Lịch sử mua hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .history-wrap {
+        background: #faf7f2;
+        padding: 50px 0;
+        min-height: 80vh;
+    }
+
+    .history-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .table-history thead {
+        background: #1a3a2a;
+        color: #fff;
+    }
+
+    .table-history th {
+        border: none;
+        padding: 15px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .bg-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .bg-success-custom {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .btn-detail {
+        background: #f1f8f5;
+        color: #2d6a4f;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 6px 15px;
+        font-size: 0.85rem;
+        transition: 0.3s;
+    }
+
+        .btn-detail:hover {
+            background: #2d6a4f;
+            color: #fff;
+        }
+</style>
+
+<div class="history-wrap">
+    <div class="container">
+        <h2 class="mb-4" style="font-weight:800; color:#1a3a2a;"><i class="fa fa-history me-2"></i> LỊCH SỬ MUA HÀNG</h2>
+
+        <div class="history-card">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fa fa-shopping-bag fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Bạn chưa có đơn hàng nào.</p>
+                    <a href="@Url.Action("SanPham", "GreenShop")" class="btn btn-success" style="border-radius:50px">Mua sắm ngay</a>
+                </div>
+            }
+            else
+            {
+                <table class="table table-history">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Ngày đặt</th>
+                            <th>Giao hàng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>#@item.MaDonHang</strong></td>
+                                <td>@String.Format("{0:dd/MM/yyyy}", item.NgayDat)</td>
+                                <td>
+                                    @if (item.TinhTrangGiaoHang == 1)
+                                    {<span class="status-badge bg-success-custom">Đã giao</span> }
+                                    else
+                                    { <span class="status-badge bg-pending">Đang xử lý</span>}
+                                </td>
+                                <td>
+                                    <a href="@Url.Action("ChiTietDonHangDaDat", "NguoiDung", new { id = item.MaDonHang })" class="btn-detail">
+                                        Xem chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

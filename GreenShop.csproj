@@ -125,6 +125,7 @@
     <Compile Include="Controllers\GioHangController.cs" />
     <Compile Include="Controllers\GreenShopController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\KhachHangController.cs" />
     <Compile Include="Controllers\NguoiDungController.cs" />
     <Compile Include="Controllers\QuanLyDonHangController.cs" />
     <Compile Include="Global.asax.cs">
@@ -136,6 +137,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>GreenShop.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Models\ThongKe.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -158,9 +160,6 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="hinh\kimtien.jpg" />
-    <Content Include="hinh\hinh2.jpg" />
-    <Content Include="hinh\hinh3.jpg" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -214,9 +213,16 @@
     <Content Include="Views\GreenShop\ChiTiet.cshtml" />
     <Content Include="Views\Admin\Sua.cshtml" />
     <Content Include="Views\Admin\Xoa.cshtml" />
+    <Content Include="Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Views\KhachHang\index.cshtml" />
+    <Content Include="Views\Admin\ThongKe.cshtml" />
+    <Content Include="Views\GreenShop\SanPham.cshtml" />
+    <Content Include="Views\NguoiDung\LichSuDonHang.cshtml" />
+    <Content Include="Views\NguoiDung\ChiTietDonHangDaDat.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\LoaiSanPham\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

@@ -463,8 +463,6 @@ namespace GreenShop.Models
 		
 		private System.Nullable<System.DateTime> _NgayDat;
 		
-		private System.Nullable<System.DateTime> _NgayGiao;
-		
 		private System.Nullable<int> _MaKH;
 		
 		private EntitySet<ChiTietDonHang> _ChiTietDonHangs;
@@ -483,8 +481,6 @@ namespace GreenShop.Models
     partial void OnTinhTrangGiaoHangChanged();
     partial void OnNgayDatChanging(System.Nullable<System.DateTime> value);
     partial void OnNgayDatChanged();
-    partial void OnNgayGiaoChanging(System.Nullable<System.DateTime> value);
-    partial void OnNgayGiaoChanged();
     partial void OnMaKHChanging(System.Nullable<int> value);
     partial void OnMaKHChanged();
     #endregion
@@ -572,26 +568,6 @@ namespace GreenShop.Models
 					this._NgayDat = value;
 					this.SendPropertyChanged("NgayDat");
 					this.OnNgayDatChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayGiao", DbType="DateTime")]
-		public System.Nullable<System.DateTime> NgayGiao
-		{
-			get
-			{
-				return this._NgayGiao;
-			}
-			set
-			{
-				if ((this._NgayGiao != value))
-				{
-					this.OnNgayGiaoChanging(value);
-					this.SendPropertyChanging();
-					this._NgayGiao = value;
-					this.SendPropertyChanged("NgayGiao");
-					this.OnNgayGiaoChanged();
 				}
 			}
 		}
@@ -1092,13 +1068,9 @@ namespace GreenShop.Models
 		
 		private System.Nullable<int> _SoLuongTon;
 		
-		private string _DoKhoChamSoc;
-		
-		private string _NhuCauNuoc;
-		
-		private string _NhuCauAnhSang;
-		
 		private System.Nullable<int> _MaLoai;
+		
+		private System.Nullable<bool> _IsDeleted;
 		
 		private EntitySet<ChiTietDonHang> _ChiTietDonHangs;
 		
@@ -1122,14 +1094,10 @@ namespace GreenShop.Models
     partial void OnNgayCapNhatChanged();
     partial void OnSoLuongTonChanging(System.Nullable<int> value);
     partial void OnSoLuongTonChanged();
-    partial void OnDoKhoChamSocChanging(string value);
-    partial void OnDoKhoChamSocChanged();
-    partial void OnNhuCauNuocChanging(string value);
-    partial void OnNhuCauNuocChanged();
-    partial void OnNhuCauAnhSangChanging(string value);
-    partial void OnNhuCauAnhSangChanged();
     partial void OnMaLoaiChanging(System.Nullable<int> value);
     partial void OnMaLoaiChanged();
+    partial void OnIsDeletedChanging(System.Nullable<bool> value);
+    partial void OnIsDeletedChanged();
     #endregion
 		
 		public SanPham()
@@ -1279,66 +1247,6 @@ namespace GreenShop.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DoKhoChamSoc", DbType="NVarChar(50)")]
-		public string DoKhoChamSoc
-		{
-			get
-			{
-				return this._DoKhoChamSoc;
-			}
-			set
-			{
-				if ((this._DoKhoChamSoc != value))
-				{
-					this.OnDoKhoChamSocChanging(value);
-					this.SendPropertyChanging();
-					this._DoKhoChamSoc = value;
-					this.SendPropertyChanged("DoKhoChamSoc");
-					this.OnDoKhoChamSocChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NhuCauNuoc", DbType="NVarChar(100)")]
-		public string NhuCauNuoc
-		{
-			get
-			{
-				return this._NhuCauNuoc;
-			}
-			set
-			{
-				if ((this._NhuCauNuoc != value))
-				{
-					this.OnNhuCauNuocChanging(value);
-					this.SendPropertyChanging();
-					this._NhuCauNuoc = value;
-					this.SendPropertyChanged("NhuCauNuoc");
-					this.OnNhuCauNuocChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NhuCauAnhSang", DbType="NVarChar(100)")]
-		public string NhuCauAnhSang
-		{
-			get
-			{
-				return this._NhuCauAnhSang;
-			}
-			set
-			{
-				if ((this._NhuCauAnhSang != value))
-				{
-					this.OnNhuCauAnhSangChanging(value);
-					this.SendPropertyChanging();
-					this._NhuCauAnhSang = value;
-					this.SendPropertyChanged("NhuCauAnhSang");
-					this.OnNhuCauAnhSangChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaLoai", DbType="Int")]
 		public System.Nullable<int> MaLoai
 		{
@@ -1359,6 +1267,26 @@ namespace GreenShop.Models
 					this._MaLoai = value;
 					this.SendPropertyChanged("MaLoai");
 					this.OnMaLoaiChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit")]
+		public System.Nullable<bool> IsDeleted
+		{
+			get
+			{
+				return this._IsDeleted;
+			}
+			set
+			{
+				if ((this._IsDeleted != value))
+				{
+					this.OnIsDeletedChanging(value);
+					this.SendPropertyChanging();
+					this._IsDeleted = value;
+					this.SendPropertyChanged("IsDeleted");
+					this.OnIsDeletedChanged();
 				}
 			}
 		}
