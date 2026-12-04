@@ -1,4 +1,4 @@
-﻿@model IEnumerable<GreenShop.Models.SanPham>
+@model IEnumerable<GreenShop.Models.SanPham>
 @{
     ViewBag.Title = "Cửa hàng cây cảnh - Green Shop";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -277,7 +277,6 @@
             Tìm thấy <strong class="text-dark">@ViewBag.TongSP</strong> sản phẩm
         </p>
 
-        <!-- ✅ NÚT SẮP XẾP -->
         <div class="sort-bar">
             <span class="sort-label">Sắp xếp:</span>
             <a href="@Url.Action("SanPham", new { tuKhoa = ViewBag.TuKhoa, maLoai = ViewBag.MaLoaiDaChon, sapXep = "moi", trang = 1 })"
@@ -319,7 +318,6 @@
 
                         @if (hetHang)
                         {
-                            <!-- ✅ BADGE HẾT HÀNG -->
                             <span class="badge-hethang">Hết hàng</span>
                             <a class="btn-add-cart disabled">
                                 <i class="fa fa-ban me-1"></i> Hết hàng
