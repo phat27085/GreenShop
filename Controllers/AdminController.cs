@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -14,7 +14,6 @@ namespace GreenShop.Controllers
 
         private bool IsAdmin() => Session["TaikhoanAdmin"] != null;
 
-        // 1. Danh sách sản phẩm + Tìm kiếm
         public ActionResult Index(string tuKhoa, int? maLoai)
         {
             if (!IsAdmin()) return RedirectToAction("Login", "Admin");
@@ -36,14 +35,12 @@ namespace GreenShop.Controllers
             return View(dsSP.OrderByDescending(n => n.MaSP).ToList());
         }
 
-        // 2. Đăng nhập Admin - GET
         [HttpGet]
         public ActionResult Login()
         {
             return View();
         }
 
-        // 3. Đăng nhập Admin - POST
         [HttpPost]
         public ActionResult Login(FormCollection collection)
         {
@@ -68,14 +65,12 @@ namespace GreenShop.Controllers
             return View();
         }
 
-        // 4. Đăng xuất Admin
         public ActionResult DangXuat()
         {
             Session.Remove("TaikhoanAdmin");
             return RedirectToAction("Login", "Admin");
         }
 
-        // 5. Thêm mới sản phẩm - GET
         [HttpGet]
         public ActionResult ThemMoiSanPham()
         {
@@ -84,7 +79,6 @@ namespace GreenShop.Controllers
             return View();
         }
 
-        // 6. Thêm mới sản phẩm - POST
         [HttpPost]
         [ValidateInput(false)]
         public ActionResult ThemMoiSanPham(SanPham sp, HttpPostedFileBase fileUpload)
@@ -117,7 +111,6 @@ namespace GreenShop.Controllers
             return RedirectToAction("Index");
         }
 
-        // 7. Sửa sản phẩm - GET
         [HttpGet]
         public ActionResult Sua(int id)
         {
@@ -130,7 +123,6 @@ namespace GreenShop.Controllers
             return View(sp);
         }
 
-        // 8. Sửa sản phẩm - POST
         [HttpPost]
         [ValidateInput(false)]
         public ActionResult Sua(SanPham sp, HttpPostedFileBase fileUpload)
@@ -159,7 +151,7 @@ namespace GreenShop.Controllers
             return RedirectToAction("Index");
         }
 
-        // 9. Ẩn sản phẩm (xóa mềm) - POST, không chuyển trang xác nhận
+        // Ẩn sản phẩm (xóa mềm)
         [HttpPost]
         public ActionResult AnSanPham(int id)
         {
@@ -174,7 +166,7 @@ namespace GreenShop.Controllers
             return RedirectToAction("Index");
         }
 
-        // 10. Khôi phục sản phẩm đã ẩn
+        // Khôi phục sản phẩm đã ẩn
         public ActionResult KhoiPhuc(int id)
         {
             if (!IsAdmin()) return RedirectToAction("Login", "Admin");
@@ -187,7 +179,7 @@ namespace GreenShop.Controllers
             return RedirectToAction("Index");
         }
 
-        // 11. Xóa vĩnh viễn khỏi Database
+        // Xóa vĩnh viễn khỏi Database
         public ActionResult XoaVinhVien(int id)
         {
             if (!IsAdmin()) return RedirectToAction("Login", "Admin");
@@ -200,7 +192,6 @@ namespace GreenShop.Controllers
             return RedirectToAction("Index");
         }
 
-        // 12. Thống kê
         public ActionResult ThongKe()
         {
             if (!IsAdmin()) return RedirectToAction("Login", "Admin");

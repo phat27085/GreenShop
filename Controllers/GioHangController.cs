@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -11,7 +11,6 @@ namespace GreenShop.Controllers
     {
         GreenShopDataContext data = new GreenShopDataContext("Data Source=Paht;Initial Catalog=GreenShop;Integrated Security=True;TrustServerCertificate=True");
 
-        // 1. Lấy giỏ hàng
         public List<GioHang> Laygiohang()
         {
             List<GioHang> lstGiohang = Session["GioHang"] as List<GioHang>;
@@ -23,17 +22,11 @@ namespace GreenShop.Controllers
             return lstGiohang;
         }
 
-        // 2. Thêm hàng vào giỏ
-        // Sửa hàm ThemGioHang để nhận thêm tham số 'f' (FormCollection)
         public ActionResult ThemGioHang(int iMaSP, string strURL, FormCollection f)
         {
-            // Lấy giỏ hàng hiện tại
             List<GioHang> lstGiohang = Laygiohang();
-
-            // Kiểm tra sản phẩm này đã có trong giỏ hàng chưa
             GioHang sanpham = lstGiohang.Find(n => n.iMaSP == iMaSP);
 
-            // Lấy số lượng từ input (nếu không có thì mặc định là 1)
             int soLuongMua = 1;
             if (f["txtSoluong"] != null)
             {
@@ -43,18 +36,17 @@ namespace GreenShop.Controllers
             if (sanpham == null)
             {
                 sanpham = new GioHang(iMaSP);
-                sanpham.iSoLuong = soLuongMua; // Gán số lượng người dùng đã chọn
+                sanpham.iSoLuong = soLuongMua;
                 lstGiohang.Add(sanpham);
             }
             else
             {
-                sanpham.iSoLuong += soLuongMua; // Nếu có rồi thì cộng thêm số lượng mới vào
+                sanpham.iSoLuong += soLuongMua;
             }
 
             return Redirect(strURL);
         }
 
-        // 3. Tính tổng số lượng
         private int TongSoLuong()
         {
             int iTongSoLuong = 0;
@@ -64,7 +56,6 @@ namespace GreenShop.Controllers
             return iTongSoLuong;
         }
 
-        // 4. Tính tổng tiền
         private double TongTien()
         {
             double iTongTien = 0;
@@ -74,7 +65,6 @@ namespace GreenShop.Controllers
             return iTongTien;
         }
 
-        // 5. Trang Giỏ hàng
         public ActionResult GioHang()
         {
             List<GioHang> lstGiohang = Laygiohang();
@@ -83,7 +73,6 @@ namespace GreenShop.Controllers
             return View(lstGiohang);
         }
 
-        // 6. Xóa giỏ hàng
         public ActionResult XoaGioHang(int iMaSP)
         {
             List<GioHang> lstGiohang = Laygiohang();
@@ -95,7 +84,6 @@ namespace GreenShop.Controllers
             return RedirectToAction("GioHang");
         }
 
-        // 7. Cập nhật giỏ hàng
         public ActionResult CapnhatGiohang(int iMaSP, FormCollection f)
         {
             List<GioHang> lstGiohang = Laygiohang();
@@ -104,7 +92,7 @@ namespace GreenShop.Controllers
             {
                 int soLuongMoi = int.Parse(f["txtSoluong"].ToString());
 
-                // ✅ Không cho cập nhật vượt quá tồn kho
+                // Không cho cập nhật vượt quá tồn kho
                 SanPham sp = data.SanPhams.SingleOrDefault(n => n.MaSP == iMaSP);
                 if (sp != null && soLuongMoi > sp.SoLuongTon)
                 {
@@ -119,7 +107,6 @@ namespace GreenShop.Controllers
             return RedirectToAction("GioHang");
         }
 
-        // 8. Đặt hàng - GET
         [HttpGet]
         public ActionResult DatHang()
         {
@@ -131,7 +118,6 @@ namespace GreenShop.Controllers
             return View(lstGiohang);
         }
 
-        // 9. Đặt hàng - POST
         [HttpPost]
         public ActionResult DatHang(FormCollection collection)
         {
@@ -156,7 +142,7 @@ namespace GreenShop.Controllers
                 ctdh.DonGia = (decimal)item.dDonGia;
                 data.ChiTietDonHangs.InsertOnSubmit(ctdh);
 
-                // ✅ Trừ tồn kho khi đặt hàng thành công
+                // Trừ tồn kho khi đặt hàng thành công
                 SanPham sp = data.SanPhams.SingleOrDefault(n => n.MaSP == item.iMaSP);
                 if (sp != null && sp.SoLuongTon >= item.iSoLuong)
                     sp.SoLuongTon -= item.iSoLuong;
@@ -164,11 +150,10 @@ namespace GreenShop.Controllers
             data.SubmitChanges();
 
             Session["GioHang"] = null;
-            TempData["MaDonHang"] = ddh.MaDonHang; // ✅ Truyền mã đơn sang trang xác nhận
+            TempData["MaDonHang"] = ddh.MaDonHang;
             return RedirectToAction("XacNhanDonHang", "GioHang");
         }
 
-        // 10. Xác nhận đơn hàng
         public ActionResult XacNhanDonHang()
         {
             return View();

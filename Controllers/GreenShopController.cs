@@ -1,4 +1,4 @@
-﻿using GreenShop.Models;
+﻿﻿using GreenShop.Models;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -50,7 +50,7 @@ public class GreenShopController : Controller
         if (maLoai.HasValue)
             dsSP = dsSP.Where(n => n.MaLoai == maLoai);
 
-        // ✅ SẮP XẾP
+        // Sắp xếp
         switch (sapXep)
         {
             case "gia-tang":
