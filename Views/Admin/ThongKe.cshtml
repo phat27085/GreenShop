@@ -1,4 +1,4 @@
-﻿@using GreenShop.Models
+﻿﻿@using GreenShop.Models
 @{
     ViewBag.Title = "Thống kê doanh thu";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
@@ -109,7 +109,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
 
 <script>
-    // ===== DỮ LIỆU TỪ VIEWBAG =====
+    // Dữ liệu từ ViewBag
     var labels = [
         @foreach (ThongKeThang item in ViewBag.DoanhThuTheoThang) {
             @:  "Tháng @item.Thang/@item.Nam",
@@ -128,7 +128,7 @@
         }
     ];
 
-    // ===== BIỂU ĐỒ CỘT: DOANH THU =====
+    // Biểu đồ cột: Doanh thu
     var ctx1 = document.getElementById('doanhThuChart').getContext('2d');
     new Chart(ctx1, {
         type: 'bar',
@@ -168,7 +168,7 @@
         }
     });
 
-    // ===== BIỂU ĐỒ TRÒN: SỐ ĐƠN =====
+    // Biểu đồ tròn: Số đơn
     var ctx2 = document.getElementById('donHangChart').getContext('2d');
     new Chart(ctx2, {
         type: 'doughnut',

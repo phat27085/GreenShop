@@ -1,4 +1,4 @@
-﻿@model IEnumerable<GreenShop.Models.SanPham>
+﻿﻿@model IEnumerable<GreenShop.Models.SanPham>
 @{
     ViewBag.Title = "Quản lý Sản phẩm";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
@@ -95,7 +95,6 @@
                         <i class="fa fa-edit"></i>
                     </a>
 
-                    <!-- ✅ Nút Ẩn dùng form POST, không chuyển trang -->
                     using (Html.BeginForm("AnSanPham", "Admin", new { id = item.MaSP }, FormMethod.Post, new { style = "display:inline" }))
                     {
                         @Html.AntiForgeryToken()

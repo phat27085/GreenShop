@@ -1,4 +1,4 @@
-﻿@{
+﻿﻿@{
     Layout = null; // Trang login không cần menu chung
 }
 
@@ -9,11 +9,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập Quản trị - Green Shop</title>
 
-    <!-- Link file css của Bootstrap (Đã có sẵn trong project MVC) -->
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
 
     <style>
-        /* CSS tự viết để làm đẹp trang */
         body {
             background-color: #e8f5e9; /* Màu nền xanh lá nhạt cho hợp chủ đề cây cảnh */
             height: 100vh;
@@ -64,7 +62,6 @@
                 color: white;
             }
 
-        /* Định dạng lỗi màu đỏ cho đẹp */
         .error-msg {
             color: #e74c3c;
             font-size: 13px;
@@ -81,7 +78,6 @@
             <i class="glyphicon glyphicon-leaf"></i> GREEN SHOP ADMIN
         </h3>
 
-        <!-- Giữ nguyên vòng lặp form của bạn -->
         @using (Html.BeginForm())
         {
             @Html.ValidationSummary(true)
@@ -92,7 +88,6 @@
                     <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
                     <input type="text" name="username" class="form-control" placeholder="Nhập tài khoản..." autofocus />
                 </div>
-                <!-- Giữ nguyên biến báo lỗi 1 -->
                 <p class="error-msg">@ViewData["Loi1"]</p>
             </div>
 
@@ -102,11 +97,9 @@
                     <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
                     <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." />
                 </div>
-                <!-- Giữ nguyên biến báo lỗi 2 -->
                 <p class="error-msg">@ViewData["Loi2"]</p>
             </div>
 
-            <!-- Nếu có thông báo sai tài khoản mật khẩu thì hiện khung đỏ -->
             if (ViewBag.ThongBao != null)
             {
                 <div class="alert alert-danger text-center" style="padding: 10px; margin-top: 15px; margin-bottom: 0;">
