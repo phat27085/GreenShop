@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -7,7 +7,6 @@ namespace GreenShop.Models
 {
     public class GioHang
     {
-        // Tạo đối tượng data để lấy thông tin từ CSDL
         GreenShopDataContext data = new GreenShopDataContext("Data Source=Paht;Initial Catalog=GreenShop;Integrated Security=True;TrustServerCertificate=True");
 
         public int iMaSP { get; set; }
@@ -20,7 +19,6 @@ namespace GreenShop.Models
             get { return iSoLuong * dDonGia; }
         }
 
-        // Hàm tạo cho Giỏ hàng (Constructor)
         public GioHang(int MaSP)
         {
             iMaSP = MaSP;
