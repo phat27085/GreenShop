@@ -1,4 +1,4 @@
-﻿@using GreenShop.Models
+﻿﻿@using GreenShop.Models
 @model List<GioHang>
 
 @{
@@ -28,7 +28,7 @@
             <input type="text" class="form-control" value="@kh.DienThoai" readonly />
         </div>
 
-        <!-- FORM ĐẶT HÀNG (Đã xóa ngày giao hàng) -->
+        <!-- Form đặt hàng -->
         @using (Html.BeginForm())
         {
             @Html.AntiForgeryToken()
@@ -61,7 +61,6 @@
                 }
                 <tr class="table-warning font-weight-bold text-danger">
                     <td colspan="3" class="text-end">TỔNG TIỀN THANH TOÁN:</td>
-                    <!-- Sử dụng biến tổng tính trực tiếp để tránh lỗi ViewBag null -->
                     <td>@String.Format("{0:0,0}", Model.Sum(n => n.dThanhTien)) VNĐ</td>
                 </tr>
             </tbody>
